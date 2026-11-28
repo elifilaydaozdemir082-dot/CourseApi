@@ -1,0 +1,49 @@
+@baseUrl = http://localhost:5001
+
+### Get all courses
+GET {{baseUrl}}/courses
+
+### Get one course
+GET {{baseUrl}}/courses/1
+
+### Get a course that does not exist
+GET {{baseUrl}}/courses/999
+
+### Add a course
+POST {{baseUrl}}/courses
+Content-Type: application/json
+
+{
+  "id": 7,
+  "name": "Statistics",
+  "credits": 5,
+  "instructor": "Irmak Uzunbayar"
+}
+
+### Update a course
+PUT {{baseUrl}}/courses/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "MIS 231 - Pazarlama (Marketing)",
+  "credits": 3,
+  "instructor": "Dr. Tuğrul Oğuzhan"
+}
+
+### Update a course that does not exist
+PUT {{baseUrl}}/courses/999
+Content-Type: application/json
+
+{
+  "id": 999,
+  "name": "Unknown Course",
+  "credits": 3,
+  "instructor": "Unknown"
+}
+
+### Delete a course
+DELETE {{baseUrl}}/courses/7
+
+### Delete the same course again
+DELETE {{baseUrl}}/courses/7
